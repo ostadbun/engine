@@ -3,6 +3,7 @@ package manipulation
 import (
 	"ostadbun/entity"
 	manipulationParam "ostadbun/param/manipulation"
+	notify "ostadbun/pkg/bale/notif"
 	"ostadbun/pkg/httpstorage"
 	"ostadbun/pkg/richerror"
 
@@ -41,9 +42,9 @@ func (h Handler) addPendingLesson(c *fiber.Ctx) error {
 	}
 
 	go func() {
-		//if err := notify.NotifyNewLesson(data); err != nil {
-		//	//TODO log here
-		//}
+		if err := notify.NotifyNewLesson(data); err != nil {
+			//TODO log here
+		}
 	}()
 
 	rs := h.manipulSVC.AddPendingLesson(data, userId)
