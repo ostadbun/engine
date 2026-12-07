@@ -2,6 +2,7 @@ package httpserver
 
 import (
 	"fmt"
+	"os"
 	"ostadbun/delivery/httpserver/academic"
 	homehandler "ostadbun/delivery/httpserver/home"
 	votehandler "ostadbun/delivery/httpserver/vote"
@@ -77,7 +78,13 @@ func (s Server) Serve() {
 	s.voteHandler.SetRoutes(e)
 
 	ShowRoutes(e)
-	log.Fatal(e.Listen(":8686"))
+
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8686"
+	}
+
+	log.Fatal(e.Listen(":" + port))
 
 }
 
